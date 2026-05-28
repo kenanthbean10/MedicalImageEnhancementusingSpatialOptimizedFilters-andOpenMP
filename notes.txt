@@ -1,0 +1,2 @@
+docker build -t medical-filters .
+docker run --rm -v "${PWD}:/app" -w /app medical-filters bash -c 'g++ -fopenmp -std=c++17 main.cpp -o main $(pkg-config --cflags --libs opencv4) && ./main chest_xray.png'
